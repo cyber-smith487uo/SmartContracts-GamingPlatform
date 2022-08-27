@@ -1,25 +1,26 @@
-const { expect } = require("chai");
-const { ethers } = require("hardhat");
-const { BN_S, BN_M, BN_L, BN_XL } = require("./constants");
+import { expect } from "chai";
+import { ethers } from "hardhat";
+import { GameFactory, PaymentManager, TestL3P } from "../typechain-types";
+import { BN_S, BN_M, BN_L, BN_XL } from "./constants";
 
 describe("Payment Manager", function () {
   let TestL3P,
-    testL3P,
+    testL3P: TestL3P,
     GameFactory,
-    gameFactory,
+    gameFactory: GameFactory,
     RewardStructure,
     rewardStructure,
     LevelLib,
     levelLib,
     PaymentManager,
-    paymentManager,
-    deployer,
-    addr1,
-    addr2,
-    addr3;
+    paymentManager: PaymentManager,
+    deployer: any,
+    addr1: any,
+    addr2: any,
+    addr3: any;
 
   before(async function () {
-    [deployer, addr1, addr2, addr3, _] = await ethers.getSigners();
+    [deployer, addr1, addr2, addr3] = await ethers.getSigners();
 
     TestL3P = await ethers.getContractFactory("TestL3P");
     testL3P = await TestL3P.deploy();
@@ -121,8 +122,8 @@ describe("Payment Manager", function () {
       let nameBytes32 = ethers.utils.formatBytes32String("FZero");
       let tx = await gameFactory.createNewGame(nameBytes32);
       let receipt = await tx.wait();
-      const event = receipt.events.find((event) => event.event === "NewGameCreated");
-      const [owner, newGameAddress, newGameID, newGameName] = event.args;
+      const event = receipt.events!.find((event) => event.event === "NewGameCreated");
+      const [owner, newGameAddress, newGameID, newGameName]: any = event!.args;
       expect(await gameFactory.getNumberOfGames()).to.equal(1);
 
       // Create instance for new game

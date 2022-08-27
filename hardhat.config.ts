@@ -1,20 +1,18 @@
-require("dotenv").config();
-require("@nomiclabs/hardhat-etherscan");
-require("@nomiclabs/hardhat-waffle");
+
+import dotenv from "dotenv";
+dotenv.config();
+import { HardhatUserConfig } from "hardhat/config";
+import "@nomicfoundation/hardhat-chai-matchers";
+import '@typechain/hardhat'
+import "@nomiclabs/hardhat-etherscan";
+import "@nomiclabs/hardhat-ethers";
+import "@nomicfoundation/hardhat-toolbox";
+import "hardhat-contract-sizer";
 require("hardhat-gas-reporter");
 require("solidity-coverage");
-require("hardhat-contract-sizer");
 require("hardhat-docgen");
 
 const privateKey = process.env.PRIVATE_KEY;
-
-task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
-  const accounts = await hre.ethers.getSigners();
-
-  for (const account of accounts) {
-    console.log(account.address);
-  }
-});
 
 module.exports = {
   solidity: {
@@ -22,7 +20,7 @@ module.exports = {
     settings: {
       optimizer: {
         enabled: true,
-        runs: 99,
+        runs: 9999,
       },
     },
   },

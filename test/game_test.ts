@@ -1,27 +1,28 @@
-const { expect } = require("chai");
-const { ethers } = require("hardhat");
-const { BN_S, BN_M, BN_L, BN_XL, name1Bytes32, infiniteApproval, name2Bytes32 } = require("./constants");
+import { expect } from "chai";
+import { Contract } from "ethers";
+import { ethers } from "hardhat";
+import { BN_S, BN_M, BN_L, BN_XL, name1Bytes32, infiniteApproval, name2Bytes32 } from "./constants";
 
 describe("GameFactory", function () {
   let TestL3P,
-    testL3P,
+    testL3P: Contract,
     GameFactory,
-    gameFactory,
+    gameFactory: Contract,
     RewardStructure,
     rewardStructure,
     LevelLib,
     levelLib,
     PaymentManager,
     paymentManager,
-    deployer,
-    addr1,
-    addr2,
-    addr3,
-    addr4,
-    addr5;
+    deployer: any,
+    addr1: any,
+    addr2: any,
+    addr3: any,
+    addr4: any,
+    addr5: any;
 
   before(async function () {
-    [deployer, addr1, addr2, addr3, addr4, addr5, _] = await ethers.getSigners();
+    [deployer, addr1, addr2, addr3, addr4, addr5] = await ethers.getSigners();
 
     TestL3P = await ethers.getContractFactory("TestL3P");
     testL3P = await TestL3P.deploy();
@@ -52,7 +53,7 @@ describe("GameFactory", function () {
     paymentManager = await PaymentManager.deploy(testL3P.address, deployer.address, gameFactory.address);
     await paymentManager.deployed();
 
-    await testL3P.approve(paymentManager.address, infiniteApproval);
+    await testL3P.approve(paymentManager.address, infiniteApproval.toString());
     await expect(gameFactory.createNewGame(name1Bytes32)).to.be.revertedWith("Address 0");
     await gameFactory.setAdmin(deployer.address);
     await expect(gameFactory.createNewGame(name1Bytes32)).to.be.revertedWith("Address 0");
@@ -128,7 +129,7 @@ describe("GameFactory", function () {
 
       expect(await game.numberOfPlayers()).to.equal(5);
 
-      await testL3P.approve(game.address, infiniteApproval);
+      await testL3P.approve(game.address, infiniteApproval.toString());
 
       await expect(game.distributeRewards(BN_XL, 2)).to.be.revertedWith("invalid value");
 
