@@ -1,7 +1,7 @@
 {
   "_format": "hh-sol-artifact-1",
   "contractName": "MultiTransfer",
-  "sourceName": "contracts/testContracts/TestL3P.sol",
+  "sourceName": "contracts/testContracts/TestToken.sol",
   "abi": [
     {
       "anonymous": false,

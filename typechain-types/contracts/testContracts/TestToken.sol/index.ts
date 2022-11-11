@@ -2,4 +2,4 @@
 /* tslint:disable */
 /* eslint-disable */
 export type { MultiTransfer } from "./MultiTransfer";
-export type { TestL3P } from "./TestL3P";
+export type { TestToken } from "./TestToken";

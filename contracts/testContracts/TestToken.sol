@@ -49,11 +49,11 @@ abstract contract MultiTransfer is ERC20 {
     }
 }
 
-contract TestL3P is MultiTransfer {
+contract TestToken is MultiTransfer {
     /**
      * @dev Constructor that gives msg.sender all of existing tokens.
      */
-    constructor() ERC20("Lepricon Token", "L3P") {
+    constructor() ERC20("Test Token", "TST") {
         _mint(msg.sender, 100000000000 * (10**uint256(decimals())));
     }
 }

@@ -2,4 +2,4 @@
 /* tslint:disable */
 /* eslint-disable */
 export { MultiTransfer__factory } from "./MultiTransfer__factory";
-export { TestL3P__factory } from "./TestL3P__factory";
+export { TestToken__factory } from "./TestToken__factory";
